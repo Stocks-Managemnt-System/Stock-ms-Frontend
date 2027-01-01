@@ -1,11 +1,17 @@
 import React, { useState } from "react";
 import {
-    InboxOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   UploadOutlined,
   UserOutlined,
-  VideoCameraOutlined,
+  CodeSandboxOutlined,
+  NumberOutlined,
+  AppstoreOutlined,
+  DownloadOutlined,
+  LineChartOutlined,
+  TruckOutlined,
+  ShopOutlined,
+  LogoutOutlined,
 } from "@ant-design/icons";
 import { Button, Layout, Menu, theme } from "antd";
 import { Outlet, useLocation, useNavigate } from "react-router";
@@ -47,6 +53,7 @@ const MainLayout = () => {
 
   return (
     <Layout>
+
       <Sider
         trigger={null}
         width={280}
@@ -54,18 +61,22 @@ const MainLayout = () => {
         collapsed={collapsed}
         className="sticky top-0 h-screen overflow-auto"
       >
-        
-        <div className="items-center p-4"
-                style={{backgroundColor: "skyblue"}}>
-            {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime-200 text-xl text-emerald-950 mb-3">
+      <div style={{backgroundColor:"skyblue"}}>
+        <div
+          className="items-center p-4"
+        >
+          {/* <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-lime-200 text-xl text-emerald-950 mb-3">
                 <InboxOutlined />
             </div> */}
-            {!collapsed && (
-                <span className="whitespace-nowrap text-2xl font-bold text-white">Store Management</span>
-            )}
+          {!collapsed && (
+            <span className="whitespace-nowrap text-2xl font-bold text-white">
+              Store Management
+            </span>
+          )}
         </div>
-        
+
         {/* <div className="demo-logo-vertical"/> */}
+        <div className="min-h-0 flex-1 overflow-y-auto">
         <Menu
           //   theme="dark"
           mode="inline"
@@ -81,7 +92,7 @@ const MainLayout = () => {
               children: [
                 {
                   key: "/",
-                  icon: <UserOutlined />,
+                  icon: <AppstoreOutlined />,
                   label: "Dashboard",
                 },
               ],
@@ -92,17 +103,17 @@ const MainLayout = () => {
               children: [
                 {
                   key: "/products",
-                  icon: <VideoCameraOutlined />,
+                  icon: <CodeSandboxOutlined />,
                   label: "Products",
                 },
                 {
                   key: "/categories",
-                  icon: <UploadOutlined />,
+                  icon: <NumberOutlined />,
                   label: "Categories",
                 },
                 {
                   key: "/suppliers",
-                  icon: <UploadOutlined />,
+                  icon: <TruckOutlined />,
                   label: "Suppliers",
                 },
               ],
@@ -113,7 +124,7 @@ const MainLayout = () => {
               children: [
                 {
                   key: "/stockIn",
-                  icon: <UploadOutlined />,
+                  icon: <DownloadOutlined />,
                   label: "Stock in",
                 },
                 {
@@ -129,7 +140,7 @@ const MainLayout = () => {
               children: [
                 {
                   key: "/reports",
-                  icon: <UploadOutlined />,
+                  icon: <LineChartOutlined />,
                   label: "Reports",
                 },
                 {
@@ -141,7 +152,33 @@ const MainLayout = () => {
             },
           ]}
         />
+        </div>
+
+       <div className="mx-4 border-t border-black/100 py-4">
+    <div className="flex items-center gap-3">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-400 text-lg">
+        <ShopOutlined />
+      </div>
+      {!collapsed && (
+        <div className="leading-tight">
+          <p className="text-sm font-semibold">Northline Supply</p>
+          <p className="text-xs">Main warehouse</p>
+        </div>
+      )}
+    </div>
+
+    <button
+      type="button"
+      onClick={() => navigate("/login")}
+      className="mt-3 flex cursor-pointer items-center gap-2 px-2 text-sm text-black-100/70 hover:text-gray-800"
+    >
+      <LogoutOutlined />
+      {!collapsed && "Sign out"}
+    </button>
+  </div>
+      </div>
       </Sider>
+
       <Layout>
         <Header
           style={{
@@ -149,6 +186,7 @@ const MainLayout = () => {
             background: colorBgContainer,
             backgroundColor: "white",
           }}
+          className="flex justify-between items-center"
         >
           <Button
             type="text"
@@ -160,6 +198,16 @@ const MainLayout = () => {
               height: 64,
             }}
           />
+
+          <div className="mr-5 p-2 flex justify-center items-center gap-2">
+            <div className="bg-black w-[50px] h-[50px] rounded-[50px] text-white flex items-center justify-center">
+              Profile
+            </div>
+            <div className="leading-6">
+              <div className="text-xl font-bold">Vork Davit</div>
+              <div>Admin</div>
+            </div>
+          </div>
         </Header>
         <Content
           style={{
